@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ResumeMate AI
 
-## Getting Started
+**Browser-only AI resume builder and optimizer.** Create or improve professional resumes using *your own* free-tier Gemini API key. No login, no database, no subscriptions, and no data ever stored on servers.
 
-First, run the development server:
+Everything stays in your browser. Your API key and drafts live only in localStorage. AI features send content to Gemini **only** when you explicitly request it, using the key you provide.
+
+## Key Features
+
+- **Start from Fresh**: Guided multi-section form (personal info, education, experience, projects, skills, etc.)
+- **Optimize Resume**: Upload PDF/DOCX or paste text → AI analysis, role tailoring, and rewritten content
+- **Full Editor**: Manually edit every section with add/remove support
+- **AI Assistance** (your key):
+  - Full-draft generation with missing-question follow-ups
+  - Section-level "Improve with AI" (summary, experience, projects, skills, etc.)
+- **Templates**: ATS Simple, Fresher, and Professional
+- **Preview & PDF**: Live preview with font/spacing controls + clean browser print-to-PDF
+- **Local Drafts**: Edit, duplicate, export/import JSON, delete — all client-side
+- **Privacy Controls**: Clear API key only, drafts only, or everything
+
+## Architecture Principles
+
+- **No login / No accounts**
+- **No database**
+- **Browser-only user data** (drafts + optional saved API key)
+- **Bring your own Gemini API key** — the app owner pays nothing
+- All AI calls are explicit, one-shot, and use the key you supply in the browser
+
+## Tech Stack
+
+- Next.js (App Router) + TypeScript
+- Tailwind CSS + shadcn/ui primitives
+- React Hook Form + Zod
+- Client-side DOCX parsing (mammoth)
+- Browser print-to-PDF
+- Gemini API (via user-provided key)
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Other useful commands:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run lint`
+- `npm run build`
 
-## Learn More
+## Deployment
 
-To learn more about Next.js, take a look at the following resources:
+Deploy to **Vercel free tier** (recommended).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**No environment variables are required** for AI functionality. Users provide their own Gemini API key inside the app.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+See [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md) for complete instructions, including:
 
-## Deploy on Vercel
+- Step-by-step Vercel deployment
+- Post-deploy testing checklist
+- Common issues and explanations
+- Privacy reminder
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Privacy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Your resume drafts and any saved API key exist **only in your browser**. When you use AI features, the relevant content is sent to Google Gemini using *your* key for that single request. The app never stores your data or key on any server.
+
+## Known Limitations
+
+- AI quality, speed, and quotas depend entirely on your Gemini free-tier key and Google's current limits.
+- PDF text extraction is unreliable in pure browser environments — the app falls back to manual paste for PDFs.
+- Data is lost if you clear browser storage for this site or switch devices/browsers (export as JSON for backup).
+- Print-to-PDF quality depends on your browser's print dialog and settings.
+
+## Project Status
+
+This is a personal/portfolio project intended for the owner and friends. It follows strict "no server storage" and "user pays for their own AI" principles.
+
+Contributions that preserve these principles are welcome.
+
+---
+
+Built with care for privacy and simplicity.
